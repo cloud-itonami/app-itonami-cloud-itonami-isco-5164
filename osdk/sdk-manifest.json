@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-516-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco5164",
+  "ontologySha256": "57fda0b1d366f296f7a92ea887f71de6797ee2e7a779f0fa91b181b5edf882d9",
+  "ontologyMetadataSha256": "197c541f108d713247f71b109ac11fea34699591ecf7d8ede765cf5969f568d5",
+  "sdkTreeSha256": "7fa0587cc8698cebc0a2af953f9722896c20e3d88ad2efac23d2d4f13fd436f7",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8d09331b847310c40a8324a231ed2ed5152bca1ef53b507bb1bb97901601668b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3354db8f97fcba9a2cf913c065a079176231c613cf1e872ce47ee2785b0db5f4"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6727415add1a5289832be81ab5f152c316586300a22d4f72b0048fe8906b2094"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorAction.ts",
+      "sha256": "9672deae691f64e4061f1ca8c99c41e98ef3b2d9bbea6a3238ff94e0e5ed3f1b"
+    },
+    {
+      "path": "sdk/ontology/actions/bookGroomingSession.ts",
+      "sha256": "212ae22da613165a95f98003827ca3d144cb0ef3ac514ac4d6bc8d905c0ead3d"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchRobotTask.ts",
+      "sha256": "e029740fc60fe530b2168c63f9a09d33641c644afc0e15ca21b55549230f7f0b"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditEntry.ts",
+      "sha256": "1bc13fe73a3f3666c997abd0841d1bd149dc3924de39954190fe5f118d7c38da"
+    },
+    {
+      "path": "sdk/ontology/actions/restockSupply.ts",
+      "sha256": "95138a7a3156f3b7c01f18841e10d95fd05dadd85ca8482c36ae36bc089a428c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "0e56935de58b070981f54fc7da3175d0917d490fa9ff74f551c8af4c3236c3a7"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "41abacc06dc920c95cade5f69b55f97c1ef5da5552677cedcf4f014e1ca3012f"
+    },
+    {
+      "path": "sdk/ontology/objects/AnimalRecord.ts",
+      "sha256": "68a0e94a536a228712d8aa1174aaa9bdcfb2c94821094eac31a2fb4b7edb6f96"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "167c1419c8e5ad3146eb04fd3aba0bd083df8979d25e8f5959a72b2f99e21382"
+    },
+    {
+      "path": "sdk/ontology/objects/GroomingRobot.ts",
+      "sha256": "5af08bf9d688208a5ae24badfb10cb9285e7be5b77dd3fca0f72a4b2298bc81d"
+    },
+    {
+      "path": "sdk/ontology/objects/GroomingSession.ts",
+      "sha256": "c2bed907ab01aa5dd10c76d432cbf6a3652836d126775d11d4b4a9368abc1896"
+    },
+    {
+      "path": "sdk/ontology/objects/PetCareGovernor.ts",
+      "sha256": "a214bc61733e4f1b88b4282d75ecede98b5ad94809726a586547a000cb7271a0"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyInventory.ts",
+      "sha256": "daeed7a9e396d998e88fde1dcb9035633d0de141f1d7680ed886d400052da9fb"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
