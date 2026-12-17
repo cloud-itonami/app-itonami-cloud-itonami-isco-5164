@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GroomingSession } from './GroomingSession.js';
+import type { Isco5164SchemeEntry } from './Isco5164SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SupplyInventory {
+export namespace Isco5164Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastRestock'
-    | 'quantityOnHand'
-    | 'reorderThreshold'
-    | 'sessionId'
-    | 'supplyId'
-    | 'supplyName'
-    | 'unitCost'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly session: $SingleLinkAccessor<GroomingSession>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco5164SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,45 +70,39 @@ export namespace SupplyInventory {
     /**
      *   property status: active
      *
-     *   display name: 'LastRestock'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastRestock: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityOnHand'
+     *   display name: 'ReceiptId'
      */
-    readonly quantityOnHand: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ReorderThreshold'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reorderThreshold: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RootCid'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplyId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly supplyId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplyName'
+     *   display name: 'StorageBackend'
      */
-    readonly supplyName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UnitCost'
-     */
-    readonly unitCost: $PropType['double'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace SupplyInventory {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SupplyInventory, SupplyInventory.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5164Receipt, Isco5164Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplyInventory.Props = keyof SupplyInventory.Props,
-  > = $Osdk.Instance<SupplyInventory, OPTIONS, K>;
+    K extends keyof Isco5164Receipt.Props = keyof Isco5164Receipt.Props,
+  > = $Osdk.Instance<Isco5164Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplyInventory.Props = keyof SupplyInventory.Props,
+    K extends keyof Isco5164Receipt.Props = keyof Isco5164Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SupplyInventory extends $ObjectTypeDefinition {
+export interface Isco5164Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SupplyInventory';
-  primaryKeyApiName: 'supplyId';
+  apiName: 'Isco5164Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SupplyInventory.ObjectSet;
-    props: SupplyInventory.Props;
-    linksType: SupplyInventory.Links;
-    strictProps: SupplyInventory.StrictProps;
-    requiredProps: 'supplyId';
-    apiName: 'SupplyInventory';
-    description: 'Inventory record for grooming supplies and consumables used in the practice.';
-    displayName: 'Supply Inventory';
+    objectSet: Isco5164Receipt.ObjectSet;
+    props: Isco5164Receipt.Props;
+    linksType: Isco5164Receipt.Links;
+    strictProps: Isco5164Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco5164Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-5164.';
+    displayName: 'ISCO-5164 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface SupplyInventory extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      session: $ObjectMetadata.Link<GroomingSession, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco5164SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'supplyId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,45 +205,39 @@ export interface SupplyInventory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastRestock'
+       *   display name: 'OntologyVerificationState'
        */
-      lastRestock: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityOnHand'
+       *   display name: 'ReceiptId'
        */
-      quantityOnHand: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReorderThreshold'
+       *   display name: 'RepositoryAnchorId'
        */
-      reorderThreshold: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RootCid'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplyId'
+       *   display name: 'SchemeEntryId'
        */
-      supplyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplyName'
+       *   display name: 'StorageBackend'
        */
-      supplyName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'UnitCost'
-       */
-      unitCost: $PropertyDef<'double', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface SupplyInventory extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SupplyInventory';
+    rid: 'ri.Isco5164Receipt';
     status: 'ACTIVE';
-    titleProperty: 'supplyId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SupplyInventory = {
+export const Isco5164Receipt = {
   type: 'object',
-  apiName: 'SupplyInventory',
+  apiName: 'Isco5164Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'supplyId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SupplyInventory',
+    rid: 'ri.Isco5164Receipt',
   },
-} satisfies SupplyInventory & { internalDoNotUseMetadata: { rid: string } } as SupplyInventory;
+} satisfies Isco5164Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco5164Receipt;
