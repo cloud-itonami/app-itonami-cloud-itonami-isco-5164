@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace bookGroomingSession {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    durationMinutes: {
-      displayName: 'DurationMinutes';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
-      type: 'integer';
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,38 +53,32 @@ export namespace bookGroomingSession {
       nullable: false;
       type: 'string';
     };
-    notes: {
-      displayName: 'Notes';
+    mappingRelation: {
+      displayName: 'MappingRelation';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    robotId: {
-      displayName: 'RobotId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    scheduledEnd: {
-      displayName: 'ScheduledEnd';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    scheduledStart: {
-      displayName: 'ScheduledStart';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    sessionId: {
-      displayName: 'SessionId';
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,12 +98,16 @@ export namespace bookGroomingSession {
   };
 
   /**
-   * Create a new grooming session booking for an animal, scheduling start and end times.
+   * Record a verified crosswalk edge from ISCO-5164.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly durationMinutes?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,17 +115,15 @@ export namespace bookGroomingSession {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly notes?: ActionParam.PrimitiveType<'string'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly robotId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledEnd: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledStart: ActionParam.PrimitiveType<'timestamp'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly sessionId: ActionParam.PrimitiveType<'string'>;
-
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace bookGroomingSession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new grooming session booking for an animal, scheduling start and end times.
+     * Record a verified crosswalk edge from ISCO-5164.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: bookGroomingSession.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<bookGroomingSession.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Create a new grooming session booking for an animal, scheduling start and end times.
+ * Record a verified crosswalk edge from ISCO-5164.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} [durationMinutes]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [notes]
- * @param {ActionParam.PrimitiveType<"string">} [robotId]
- * @param {ActionParam.PrimitiveType<"timestamp">} scheduledEnd
- * @param {ActionParam.PrimitiveType<"timestamp">} scheduledStart
- * @param {ActionParam.PrimitiveType<"string">} sessionId
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface bookGroomingSession extends ActionDefinition<bookGroomingSession.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'bookGroomingSession';
-    description: 'Create a new grooming session booking for an animal, scheduling start and end times.';
-    displayName: 'Book Grooming Session';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-5164.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      GroomingSession: {
+      Isco5164CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: bookGroomingSession.ParamsDefinition;
-    rid: 'ri.action.book-grooming-session';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'book-grooming-session';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: bookGroomingSession.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'bookGroomingSession';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'book-grooming-session';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const bookGroomingSession: bookGroomingSession = {
-  apiName: 'bookGroomingSession',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'book-grooming-session',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AnimalRecord } from './AnimalRecord.js';
-import type { GroomingRobot } from './GroomingRobot.js';
-import type { SupplyInventory } from './SupplyInventory.js';
+import type { Isco5164ConceptNode } from './Isco5164ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GroomingSession {
+export namespace Isco5164CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'durationMinutes'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'notes'
-    | 'robotId'
-    | 'scheduledEnd'
-    | 'scheduledStart'
-    | 'sessionId'
-    | 'status'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly animalRecord: AnimalRecord.ObjectSet;
-    readonly robot: $SingleLinkAccessor<GroomingRobot>;
-    readonly supplies: SupplyInventory.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco5164ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,9 +58,9 @@ export namespace GroomingSession {
     /**
      *   property status: active
      *
-     *   display name: 'DurationMinutes'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly durationMinutes: $PropType['integer'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -73,39 +82,33 @@ export namespace GroomingSession {
     /**
      *   property status: active
      *
-     *   display name: 'Notes'
+     *   display name: 'MappingRelation'
      */
-    readonly notes: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'TargetConceptCode'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly sessionId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +124,35 @@ export namespace GroomingSession {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GroomingSession, GroomingSession.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5164CrosswalkEdge, Isco5164CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GroomingSession.Props = keyof GroomingSession.Props,
-  > = $Osdk.Instance<GroomingSession, OPTIONS, K>;
+    K extends keyof Isco5164CrosswalkEdge.Props = keyof Isco5164CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco5164CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GroomingSession.Props = keyof GroomingSession.Props,
+    K extends keyof Isco5164CrosswalkEdge.Props = keyof Isco5164CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GroomingSession extends $ObjectTypeDefinition {
+export interface Isco5164CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GroomingSession';
-  primaryKeyApiName: 'sessionId';
+  apiName: 'Isco5164CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GroomingSession.ObjectSet;
-    props: GroomingSession.Props;
-    linksType: GroomingSession.Links;
-    strictProps: GroomingSession.StrictProps;
-    requiredProps: 'sessionId';
-    apiName: 'GroomingSession';
-    description: 'A booked grooming appointment for an animal, tracking the full lifecycle from booking through completion.';
-    displayName: 'Grooming Session';
+    objectSet: Isco5164CrosswalkEdge.ObjectSet;
+    props: Isco5164CrosswalkEdge.Props;
+    linksType: Isco5164CrosswalkEdge.Links;
+    strictProps: Isco5164CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco5164CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-5164 concepts to external registries.';
+    displayName: 'ISCO-5164 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,20 +160,30 @@ export interface GroomingSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      animalRecord: $ObjectMetadata.Link<AnimalRecord, true>;
-      robot: $ObjectMetadata.Link<GroomingRobot, false>;
-      supplies: $ObjectMetadata.Link<SupplyInventory, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco5164ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sessionId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +193,9 @@ export interface GroomingSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DurationMinutes'
+       *   display name: 'CrosswalkEdgeId'
        */
-      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,39 +217,33 @@ export interface GroomingSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Notes'
+       *   display name: 'MappingRelation'
        */
-      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'OntologyVerificationState'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'TargetConceptCode'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'TargetSchemeCode'
        */
-      sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,21 +257,21 @@ export interface GroomingSession extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GroomingSession';
+    rid: 'ri.Isco5164CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'sessionId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GroomingSession = {
+export const Isco5164CrosswalkEdge = {
   type: 'object',
-  apiName: 'GroomingSession',
+  apiName: 'Isco5164CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sessionId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GroomingSession',
+    rid: 'ri.Isco5164CrosswalkEdge',
   },
-} satisfies GroomingSession & { internalDoNotUseMetadata: { rid: string } } as GroomingSession;
+} satisfies Isco5164CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco5164CrosswalkEdge;

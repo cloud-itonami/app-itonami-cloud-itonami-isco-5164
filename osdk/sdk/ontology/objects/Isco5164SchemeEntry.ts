@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GroomingSession } from './GroomingSession.js';
+import type { Isco5164ConceptNode } from './Isco5164ConceptNode.js';
+import type { Isco5164Receipt } from './Isco5164Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AnimalRecord {
+export namespace Isco5164SchemeEntry {
   export type PropertyKeys =
-    | 'animalId'
-    | 'breed'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isNeutered'
-    | 'lastHealthCheck'
-    | 'sessionId'
-    | 'species'
-    | 'temperament'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sessions: $SingleLinkAccessor<GroomingSession>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco5164ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco5164Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnimalId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly animalId: $PropType['string'];
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Breed'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly breed: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +88,33 @@ export namespace AnimalRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsNeutered'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isNeutered: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastHealthCheck'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastHealthCheck: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RevisionLabel'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Species'
+     *   display name: 'SchemeCode'
      */
-    readonly species: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Temperament'
+     *   display name: 'SchemeEntryId'
      */
-    readonly temperament: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -117,35 +130,35 @@ export namespace AnimalRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AnimalRecord, AnimalRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5164SchemeEntry, Isco5164SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AnimalRecord.Props = keyof AnimalRecord.Props,
-  > = $Osdk.Instance<AnimalRecord, OPTIONS, K>;
+    K extends keyof Isco5164SchemeEntry.Props = keyof Isco5164SchemeEntry.Props,
+  > = $Osdk.Instance<Isco5164SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AnimalRecord.Props = keyof AnimalRecord.Props,
+    K extends keyof Isco5164SchemeEntry.Props = keyof Isco5164SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AnimalRecord extends $ObjectTypeDefinition {
+export interface Isco5164SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AnimalRecord';
-  primaryKeyApiName: 'animalId';
+  apiName: 'Isco5164SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AnimalRecord.ObjectSet;
-    props: AnimalRecord.Props;
-    linksType: AnimalRecord.Links;
-    strictProps: AnimalRecord.StrictProps;
-    requiredProps: 'animalId';
-    apiName: 'AnimalRecord';
-    description: "Persistent health and behavioral profile for a pet under the practice's care.";
-    displayName: 'Animal Record';
+    objectSet: Isco5164SchemeEntry.ObjectSet;
+    props: Isco5164SchemeEntry.Props;
+    linksType: Isco5164SchemeEntry.Links;
+    strictProps: Isco5164SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco5164SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-5164).';
+    displayName: 'ISCO-5164 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +166,39 @@ export interface AnimalRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sessions: $ObjectMetadata.Link<GroomingSession, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco5164ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco5164Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'animalId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnimalId'
+       *   display name: 'CanonicalParentScheme'
        */
-      animalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Breed'
+       *   display name: 'CanonicalTargetId'
        */
-      breed: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +226,33 @@ export interface AnimalRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsNeutered'
+       *   display name: 'OntologyVerificationState'
        */
-      isNeutered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastHealthCheck'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastHealthCheck: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RevisionLabel'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Species'
+       *   display name: 'SchemeCode'
        */
-      species: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Temperament'
+       *   display name: 'SchemeEntryId'
        */
-      temperament: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +266,21 @@ export interface AnimalRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AnimalRecord';
+    rid: 'ri.Isco5164SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'animalId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AnimalRecord = {
+export const Isco5164SchemeEntry = {
   type: 'object',
-  apiName: 'AnimalRecord',
+  apiName: 'Isco5164SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'animalId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AnimalRecord',
+    rid: 'ri.Isco5164SchemeEntry',
   },
-} satisfies AnimalRecord & { internalDoNotUseMetadata: { rid: string } } as AnimalRecord;
+} satisfies Isco5164SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco5164SchemeEntry;

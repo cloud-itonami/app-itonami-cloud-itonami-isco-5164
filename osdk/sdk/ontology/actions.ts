@@ -1,5 +1,3 @@
-export { approveGovernorAction } from './actions/approveGovernorAction.js';
-export { bookGroomingSession } from './actions/bookGroomingSession.js';
-export { dispatchRobotTask } from './actions/dispatchRobotTask.js';
-export { recordAuditEntry } from './actions/recordAuditEntry.js';
-export { restockSupply } from './actions/restockSupply.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
